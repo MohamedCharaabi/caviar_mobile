@@ -1,0 +1,13 @@
+extension IntExtension on int {
+  String toMinSec() {
+    final int minutes = this ~/ 60;
+    final int seconds = this % 60;
+
+    return "${minutes.toDigit()}:${seconds.toDigit()}";
+  }
+
+  String toDigit() {
+    return this < 10 ? "0$this" : "$this";
+    // return this < 10 ? toString().padLeft(1, "0") : toString();
+  }
+}
